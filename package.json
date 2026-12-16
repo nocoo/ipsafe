@@ -29,7 +29,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "^9.1.7",
     "patch-package": "8.0.1",
