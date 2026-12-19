@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const { checkNetworkSafe } = require('../index');
+const { checkNetworkSafe } = require("../index");
 
 /**
  * CLI integration for tools like Claude Code
@@ -9,19 +9,19 @@ const { checkNetworkSafe } = require('../index');
  */
 async function main() {
   const configPath = process.argv[2] || null;
-  
+
   try {
     const isSafe = await checkNetworkSafe(configPath);
-    
+
     if (isSafe) {
-      console.log('SAFE');
+      console.log("SAFE");
       process.exit(0);
     } else {
-      console.log('UNSAFE');
+      console.log("UNSAFE");
       process.exit(1);
     }
   } catch (error) {
-    console.error('ERROR:', /** @type {Error} */ (error).message);
+    console.error("ERROR:", /** @type {Error} */ (error).message);
     process.exit(2);
   }
 }

@@ -1,21 +1,23 @@
 {
   "name": "ipsafe",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "A CLI tool that validates network connectivity before executing commands",
   "main": "index.js",
   "bin": {
     "ipsafe": "bin/ipsafe.js"
   },
   "scripts": {
-    "test": "node scripts/ensure-patches.js && vitest run",
-    "test:coverage": "node scripts/ensure-patches.js && vitest run --coverage",
-    "lint": "node scripts/ensure-patches.js && biome check --error-on-warnings bin/ lib/ __tests__/",
-    "lint:fix": "node scripts/ensure-patches.js && biome check --write bin/ lib/ __tests__/",
-    "typecheck": "tsc --noEmit",
-    "verify": "npm run typecheck && npm run lint && npm run test:coverage",
+    "test": "bun test",
+    "test:coverage": "bun test --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "typecheck": "bun check --no-script",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script",
+    "verify": "bun run check && bun run test:coverage",
     "verify:packed-install": "node scripts/verify-packed-cli-install.js",
-    "prepublishOnly": "npm run verify && npm run verify:packed-install",
-    "prepare": "node scripts/prepare-husky.js"
+    "prepublishOnly": "bun run verify && bun run verify:packed-install"
   },
   "keywords": [
     "cli",
@@ -27,22 +29,8 @@
   "author": "nocoo",
   "license": "MIT",
   "type": "commonjs",
+  "packageManager": "bun@1.5.0",
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
-    "@types/node": "^26.6.12",
-    "@vitest/coverage-v8": "5.1.2",
-    "husky": "^9.1.7",
-    "patch-package": "8.0.1",
-    "typescript": "^7.0.2",
-    "vitest": "5.1.2"
-  },
-  "overrides": {
-    "@humanfs/node": "0.16.8",
-    "brace-expansion": "5.0.12",
-    "cross-spawn": "7.1.2",
-    "js-yaml": "4.3.2",
-    "nanoid": "3.3.18",
-    "postcss": "8.5.26",
-    "vite": "8.1.7"
+    "@types/node": "^26.6.12"
   }
 }
